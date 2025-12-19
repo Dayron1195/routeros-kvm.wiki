@@ -76,6 +76,6 @@ logging:
 
 Deberías ver que el modelo de CPU coincide con el de tu servidor físico. </p> </div>
 
-<p align="center"> <a https://github.com/Dayron1195/routeros-kvm/wiki/Red-y-Puertos">Siguiente: Configuración de Red ➡️</a> </p>
+<p align="center"> <a href="https://github.com/Dayron1195/routeros-kvm/wiki/Red-y-Puertos">Siguiente: Configuración de Red ➡️</a> </p>
 
 
