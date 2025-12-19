@@ -1,20 +1,33 @@
-🤖 Automatización con Scripts .rsc (ZTP)
-Este contenedor incluye un sistema de Auto-Configuración que permite ejecutar scripts de MikroTik (.rsc) en el primer arranque. Es la herramienta perfecta para tener un router listo para usar sin tener que entrar manualmente a configurar lo básico.
+<div align="center">
+  <img src="https://cdn.simpleicons.org/mikrotik/666666" width="80" alt="MikroTik Logo">
+  <h1>🤖 Automatización con Scripts .rsc (ZTP)</h1>
+  <p align="center">
+    Este contenedor incluye un sistema de <b>Auto-Configuración</b> que permite ejecutar scripts de MikroTik (<code>.rsc</code>) en el primer arranque. <br>
+    Es la herramienta perfecta para tener un router listo para usar sin intervención manual.
+  </p>
+</div>
 
-📂 Cómo funciona
-Crea un archivo llamado autorun.rsc (el nombre debe ser exacto).
+---
 
-Colócalo en la carpeta que montaste como volumen en ./config (que corresponde a /routeros/config dentro del contenedor).
+### 📂 Cómo funciona
 
-Al iniciar, el contenedor detectará el archivo y lo inyectará en el router mediante SSH interno.
+Para utilizar el sistema de aprovisionamiento automático, sigue estos pasos:
 
-Una vez ejecutado con éxito, el sistema creará un archivo oculto llamado .applied para evitar que el script se vuelva a ejecutar en cada reinicio.
+1. **Crear el archivo:** Crea un archivo llamado `autorun.rsc` (el nombre debe ser exacto).
+2. **Ubicación:** Colócalo en la carpeta que montaste como volumen en `./config` (mapeada a `/routeros/config` en el contenedor).
+3. **Inyección:** Al iniciar, el contenedor detectará el archivo y lo inyectará en el router mediante un túnel SSH interno.
+4. **Persistencia:** Una vez ejecutado con éxito, el sistema creará un archivo oculto `.applied`. Esto evita que el script se ejecute de nuevo en cada reinicio.
 
-🔐 Ejemplo: Script de Configuración Segura (Hardened)
-Aquí tienes un ejemplo de un script autorun.rsc profesional que asegura el router, cambia la contraseña y limpia servicios innecesarios. Puedes copiarlo y adaptarlo a tus necesidades:
 
-Snippet di codice
 
+---
+
+<div align="center">
+  <h2>🔐 Ejemplo: Script de Configuración Segura (Hardened)</h2>
+  <p>Copia este contenido en tu archivo <code>autorun.rsc</code> para asegurar tu instancia desde el segundo cero.</p>
+</div>
+
+```rsc
 # --- Cambiar la contraseña del admin ---
 /user set admin password="TuPasswordSegura123"
 
@@ -33,3 +46,8 @@ add action=drop chain=input comment="Bloquear todo lo que no venga de la LAN" in
 
 # --- Habilitar servidor DNS ---
 /ip dns set allow-remote-requests=yes servers=8.8.8.8,1.1.1.1
+```
+---
+<div align="center"> <h2>🛠️ Depuración y Solución de Problemas</h2> <p>¿El script no se ejecuta? Revisa estos puntos clave antes de buscar soporte.</p> </div>
+
+<table width="100%"> <tr> <td width="30%"><b>Permisos</b></td> <td>Asegúrate de que el archivo <code>autorun.rsc</code> tenga permisos de lectura (ej. <code>chmod 644</code>).</td> </tr> <tr> <td><b>Sintaxis</b></td> <td>Si hay un error en una línea, MikroTik detiene la ejecución. Prueba los comandos en la CLI antes.</td> </tr> <tr> <td><b>Forzar ejecución</b></td> <td>Borra el archivo <code>.applied</code> en tu carpeta <code>./config</code> para forzar el re-arranque del script.</td> </tr> </table>
