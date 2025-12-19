@@ -11,12 +11,14 @@
 
 ### 📂 Cómo funciona
 
+
+
 Para utilizar el sistema de aprovisionamiento automático, sigue estos pasos:
 
-1. **Crear el archivo:** Crea un archivo llamado `autorun.rsc` (el nombre debe ser exacto).
-2. **Ubicación:** Colócalo en la carpeta que montaste como volumen en `./config` (mapeada a `/routeros/config` en el contenedor).
-3. **Inyección:** Al iniciar, el contenedor detectará el archivo y lo inyectará en el router mediante un túnel SSH interno.
-4. **Persistencia:** Una vez ejecutado con éxito, el sistema creará un archivo oculto `.applied`. Esto evita que el script se ejecute de nuevo en cada reinicio.
+1.  **Crear el archivo:** Crea un archivo llamado `autorun.rsc` (el nombre debe ser exacto).
+2.  **Ubicación:** Colócalo en la carpeta que montaste como volumen en `./config` (mapeada a `/routeros/config` en el contenedor).
+3.  **Inyección:** Al iniciar, el contenedor detectará el archivo y lo inyectará en el router mediante un túnel SSH interno.
+4.  **Persistencia:** Una vez ejecutado con éxito, el sistema creará un archivo oculto `.applied`. Esto evita que el script se ejecute de nuevo en cada reinicio.
 
 ---
 
@@ -44,18 +46,18 @@ add action=drop chain=input comment="Bloquear todo lo que no venga de la LAN" in
 
 # --- Habilitar servidor DNS ---
 /ip dns set allow-remote-requests=yes servers=8.8.8.8,1.1.1.1
+
 ```
----
 <div align="center"> <h2>🛠️ Depuración y Solución de Problemas</h2> <p>¿El script no se ejecuta? Revisa estos puntos clave antes de buscar soporte.</p> </div>
 
-<table width="100%"> <tr> <td width="30%"><b>Permisos</b></td> <td>Asegúrate de que el archivo <code>autorun.rsc</code> tenga permisos de lectura (ej. <code>chmod 644</code>).</td> </tr> <tr> <td><b>Sintaxis</b></td> <td>Si hay un error en una línea, MikroTik detiene la ejecución. Prueba los comandos en la CLI antes.</td> </tr> <tr> <td><b>Forzar ejecución</b></td> <td>Borra el archivo <code>.applied</code> en tu carpeta <code>./config</code> para forzar el re-arranque del script.</td> </tr> </table>
+<table width="100%"> <thead> <tr style="background-color: #f6f8fa;"> <th align="left" width="30%">Punto de Control</th> <th align="left">Acción Sugerida</th> </tr> </thead> <tbody> <tr> <td><b>Permisos</b></td> <td>Asegúrate de que el archivo <code>autorun.rsc</code> tenga permisos de lectura (ej. <code>chmod 644</code>).</td> </tr> <tr> <td><b>Sintaxis</b></td> <td>Si hay un error en una línea, MikroTik detiene la ejecución. Prueba los comandos en la CLI antes.</td> </tr> <tr> <td><b>Forzar ejecución</b></td> <td>Borra el archivo <code>.applied</code> en tu carpeta <code>./config</code> para forzar el re-arranque del script.</td> </tr> </tbody> </table>
+
+Revisar logs en tiempo real:
 ```
 docker logs -f mikrotik
 ```
----
 <div align="center"> <h3>💡 Consejo Pro: Scripts Persistentes</h3> <p> Puedes usar el <b>Scheduler</b> de MikroTik para programar tareas que guarden copias de seguridad directamente en <code>/routeros/config</code>.
-
 
 Al estar vinculado a tu host, ¡tus backups aparecerán automáticamente en tu servidor Linux! </p> </div>
 
-<p align="center"> <a href="https://www.google.com/search?q=https://github.com/dayron95/mikrotik-docker/wiki">⬅️ Volver al Índice</a> </p>
+<p align="center"> <a href="Home">⬅️ Volver al Índice de la Wiki</a> </p>
