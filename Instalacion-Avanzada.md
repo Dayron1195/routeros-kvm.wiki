@@ -76,4 +76,4 @@ logging:
 
 Deberías ver que el modelo de CPU coincide con el de tu servidor físico. </p> </div>
 
-<p align="center"> <a href="https://www.google.com/search?q=https://github.com/dayron95/mikrotik-docker/wiki/Red-y-Puertos">Siguiente: Configuración de Red ➡️</a> </p>
+<p align="center"> <a href="* [Configuración de Red y Puertos](Red-y-Puertos)">Siguiente: Configuración de Red ➡️</a> </p>
