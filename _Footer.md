@@ -51,3 +51,13 @@ add action=drop chain=input comment="Bloquear todo lo que no venga de la LAN" in
 <div align="center"> <h2>🛠️ Depuración y Solución de Problemas</h2> <p>¿El script no se ejecuta? Revisa estos puntos clave antes de buscar soporte.</p> </div>
 
 <table width="100%"> <tr> <td width="30%"><b>Permisos</b></td> <td>Asegúrate de que el archivo <code>autorun.rsc</code> tenga permisos de lectura (ej. <code>chmod 644</code>).</td> </tr> <tr> <td><b>Sintaxis</b></td> <td>Si hay un error en una línea, MikroTik detiene la ejecución. Prueba los comandos en la CLI antes.</td> </tr> <tr> <td><b>Forzar ejecución</b></td> <td>Borra el archivo <code>.applied</code> en tu carpeta <code>./config</code> para forzar el re-arranque del script.</td> </tr> </table>
+```
+docker logs -f mikrotik
+```
+---
+<div align="center"> <h3>💡 Consejo Pro: Scripts Persistentes</h3> <p> Puedes usar el <b>Scheduler</b> de MikroTik para programar tareas que guarden copias de seguridad directamente en <code>/routeros/config</code>.
+
+
+Al estar vinculado a tu host, ¡tus backups aparecerán automáticamente en tu servidor Linux! </p> </div>
+
+<p align="center"> <a href="https://www.google.com/search?q=https://github.com/dayron95/mikrotik-docker/wiki">⬅️ Volver al Índice</a> </p>
