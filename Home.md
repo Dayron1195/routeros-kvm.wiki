@@ -7,4 +7,3 @@ Bienvenido a la guía completa. Aquí encontrarás detalles técnicos avanzados 
 * [Configuración de Red y Puertos](Red-y-Puertos)
 * [Uso de Scripts de Auto-configuración (ZTP)](Scripts-RSC)
 * [Optimización de Rendimiento (KVM)](KVM-Tuning)
-* []()
