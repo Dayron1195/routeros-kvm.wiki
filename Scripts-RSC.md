@@ -59,5 +59,3 @@ docker logs -f mikrotik
 <div align="center"> <h3>💡 Consejo Pro: Scripts Persistentes</h3> <p> Puedes usar el <b>Scheduler</b> de MikroTik para programar tareas que guarden copias de seguridad directamente en <code>/routeros/config</code>.
 
 Al estar vinculado a tu host, ¡tus backups aparecerán automáticamente en tu servidor Linux! </p> </div>
-
-<p align="center"> <a href="Home">⬅️ Volver al Índice de la Wiki</a> </p>
