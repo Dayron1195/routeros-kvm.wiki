@@ -18,8 +18,6 @@ Para utilizar el sistema de aprovisionamiento automático, sigue estos pasos:
 3. **Inyección:** Al iniciar, el contenedor detectará el archivo y lo inyectará en el router mediante un túnel SSH interno.
 4. **Persistencia:** Una vez ejecutado con éxito, el sistema creará un archivo oculto `.applied`. Esto evita que el script se ejecute de nuevo en cada reinicio.
 
-
-
 ---
 
 <div align="center">
