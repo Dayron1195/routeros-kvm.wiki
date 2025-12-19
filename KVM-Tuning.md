@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://cdn.simpleicons.org/cpu/666666" width="80" alt="CPU Logo">
+  <img src="https://cdn.simpleicons.org/intel/666666" width="80" alt="CPU Logo">
   <h1>⚡ KVM Tuning & Rendimiento Extremo</h1>
   <p align="center">
     Lleva tu MikroTik CHR al límite. <br>
